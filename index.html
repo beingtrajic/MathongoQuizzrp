@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quizzr Prototype | JEE Main 2027 Mock Test Series</title>
+<meta name="description" content="Quizzr-style JEE Main 2027 full test series prototype with nine mock tests, analysis and notebooks.">
+<meta name="claude:search" content="A prototype of a JEE Main mock test series app in the style of MathonGo Quizzr. It has Home, All Tests, Analysis and Notebooks screens and nine full tests of 300 marks with scores in the 92 to 99 percentile range. Dark and light themes, works on phone and desktop.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f5fb;--sf:#fff;--tx:#161a26;--mu:#6b7287;--bd:#dfe2ee;--ac:#6c5ce7;--acs:#e6e3fc;--gn:#12a874;--rd:#e5484d;--yl:#c98a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1f2a;--sf:#232837;--tx:#f1f3fa;--mu:#9aa1b6;--bd:#313749;--ac:#9aa0ff;--acs:#2f3358;--gn:#5fe3b0;--rd:#ff8f9a;--yl:#f2c14e}}
+:root[data-theme="dark"]{--bg:#1b1f2a;--sf:#232837;--tx:#f1f3fa;--mu:#9aa1b6;--bd:#313749;--ac:#9aa0ff;--acs:#2f3358;--gn:#5fe3b0;--rd:#ff8f9a;--yl:#f2c14e}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:flex;min-height:100vh}
+nav{display:flex;flex-direction:column;gap:4px;width:84px;padding:10px 6px;background:#12141c;position:sticky;top:0;height:100vh}
+nav .logo{display:flex;flex-direction:column;align-items:center;color:#cfd3e6;font-size:11px;padding:6px 0 12px}
+nav button{background:none;border:0;border-radius:10px;padding:10px 2px;font-size:11px;color:#aeb4c9;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav button.on{background:#fff;color:#161a26}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{flex:1;max-width:980px;margin:0 auto;padding:18px 16px 40px;min-width:0}
+h1{font-size:24px;margin:20px 0 12px}h2{font-size:18px;margin:0 0 10px}
+.ban{background:#ff9fb0;color:#2a0d14;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.ban button{background:#161a26;color:#fff;border:0;border-radius:10px;padding:9px 14px;white-space:nowrap}
+.pill{display:inline-block;border:1px solid var(--bd);border-radius:999px;padding:8px 14px;background:none;margin:0 6px 6px 0}
+.pill.on{background:var(--acs);color:var(--ac);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.big{font-size:40px;font-weight:700;line-height:1.1}.mu{color:var(--mu)}.sm{font-size:12px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}.row b{display:block}
+.gn{color:var(--gn)}.rd{color:var(--rd)}.yl{color:var(--yl)}.ac{color:var(--ac)}
+.test{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.test.done{border-color:var(--gn)}
+.th{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--bd);background:none;border-radius:10px;padding:8px 14px}
+.btn.p{background:var(--ac);color:#fff;border:0}.btn.g{background:var(--gn);color:#0b2a1f;border:0}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
+.bar{height:8px;border-radius:6px;background:var(--bd);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ac)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}th{font-weight:600;color:var(--mu);font-size:13px}
+.nb{width:170px;height:200px;border-radius:14px;background:#352f8a;color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700}
+.chart{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:10px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px}
+.chart i{width:100%;background:var(--ac);border-radius:6px 6px 0 0;display:block}
+#tgl{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--sf)}
+@media (max-width:640px){
+.app{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:auto;flex-direction:row;justify-content:space-around;z-index:4;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav .logo{display:none}nav button{flex:1;font-size:10px}
+main{padding-bottom:100px}.big{font-size:34px}#tgl{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
+<button id="tgl" aria-label="Toggle theme">◐</button>
+<script>
+// ---- logo (original Q mark; replace with the official logo file later)
+const LOGO='<svg width="38" height="38" viewBox="0 0 40 40"><g fill="#8b7bff"><circle cx="20" cy="4" r="2.4"/><circle cx="9" cy="8" r="2"/><circle cx="31" cy="8" r="2"/></g><circle cx="20" cy="23" r="11" fill="none" stroke="#8b7bff" stroke-width="5"/><path d="M24 27l7 8" stroke="#8b7bff" stroke-width="5" stroke-linecap="round"/></svg>';
+const IC={home:'<path d="M4 11l8-7 8 7v9H4z"/>',tests:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/>',analysis:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',notes:'<path d="M7 4h10v17l-5-4-5 4z"/>'};
+const TABS=[['home','Home'],['tests','All Tests'],['analysis','Analysis'],['notes','Notebooks']];
+
+// ---- seeded data: 9 full tests, 300 marks, 92-99 percentile, Physics > Chemistry > Maths
+let s=2027;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const names=['26 Oct 2026','02 Nov 2026','09 Nov 2026','16 Nov 2026','23 Nov 2026','29 Nov 2026','03 Dec 2026','08 Dec 2026','12 Dec 2026'];
+const T=names.map((d,i)=>{
+  const pct=+(92+rnd()*7).toFixed(2);
+  const total=Math.round(82+(pct-92)*11.5+(rnd()*8-4));
+  const g1=4+Math.round(rnd()*5),g2=3+Math.round(rnd()*4);
+  let C=Math.round((total-2*g2-g1)/3)+g2,P=C+g1;
+  let M=total-P-C;
+  let w=5+Math.round(rnd()*7);while((total+w)%4)w++;
+  const c=(total+w)/4;
+  return {n:i+1,date:d,pct,total,P,C,M,c,w,un:75-c-w,rank:Math.round((100-pct)/100*1100000)};
+});
+const avg=k=>Math.round(T.reduce((a,t)=>a+t[k],0)/T.length);
+const best=T.reduce((a,t)=>t.total>a.total?t:a,T[0]);
+
+let view='home',open=null,q='';
+const m=t=>('quizzr full test qft '+t.n+' '+t.date+' '+t.total+' '+t.pct).toLowerCase().includes(q.trim().toLowerCase());
+function list(){return T.slice().reverse().filter(m).map(t=>`<div class="test done"><div class="th"><div><b>Quizzr Full Test (QFT) ${t.n} (with Video Solutions)</b><div class="mu sm">${t.date}</div></div><div><button class="btn p" onclick="open=${t.n};render()">View Analysis</button> <button class="btn g">View Solution</button></div></div><div class="meta sm"><span>Score: <b>${t.total}/300</b></span><span>Percentile: <b>${t.pct}</b></span><span>P ${t.P} · C ${t.C} · M ${t.M}</span></div></div>`).join('')||'<p class="mu">No tests match your search.</p>'}
+const $=q=>document.querySelector(q);
+function nav(){$('#nav').innerHTML='<div class="logo">'+LOGO+'Quizzr</div>'+TABS.map(([k,l])=>`<button class="${view===k?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24">${IC[k]}</svg>${l}</button>`).join('')}
+function go(v){view=v;open=null;render();scrollTo(0,0)}
+function det(t){return `<div class="card"><button class="btn" onclick="open=null;render()">Back</button>
+<h2 style="margin-top:12px">Quizzr Full Test (QFT) ${t.n}</h2><p class="mu sm">${t.date} · ${t.pct} percentile · Rank ≈ ${t.rank.toLocaleString()}</p>
+<div class="big">${t.total}<span class="mu" style="font-size:18px"> / 300</span></div>
+${[['Physics',t.P,'gn'],['Chemistry',t.C,'ac'],['Mathematics',t.M,'yl']].map(([n,v])=>`<p style="margin:14px 0 0">${n} <b style="float:right">${v} / 100</b></p><div class="bar"><i style="width:${v}%"></i></div>`).join('')}
+<p class="mu" style="margin-top:16px">Correct <b class="gn">${t.c}</b> · Wrong <b class="rd">${t.w}</b> · Not attempted <b>${t.un}</b></p></div>`}
+function home(){const acc=(T.reduce((a,t)=>a+t.c/(t.c+t.w),0)/9*100).toFixed(1);
+return `<div class="ban"><span>Follow the Quizzr 2027 Updates WhatsApp Channel for the latest on MathonGo's test series.</span><button>Join Channel</button></div>
+<p class="mu">👋 Hey, Gyanav Pathak, you are viewing</p>
+<span class="pill" style="font-size:16px">JEE Main 2027 Full Test Series for Class 12 (August Batch)</span>
+<h1>Quick Analysis</h1>
+<div class="grid">
+<div class="card"><h2 class="mu">Average score</h2><div class="row"><span class="big">${avg('total')}</span><span class="mu">/ 300</span></div><p class="sm mu">Best: ${best.total} in QFT ${best.n}</p></div>
+<div class="card"><h2 class="mu">Accuracy</h2><div class="row"><span class="big">${acc}%</span><span class="sm mu"><b>Phy</b>${avg('P')}<br></span><span class="sm mu"><b>Chem</b>${avg('C')}</span><span class="sm mu"><b>Math</b>${avg('M')}</span></div></div>
+<div class="card"><h2 class="mu">Average percentile</h2><div class="big">${(T.reduce((a,t)=>a+t.pct,0)/9).toFixed(2)}</div><p class="sm mu">Range ${Math.min(...T.map(t=>t.pct))} to ${Math.max(...T.map(t=>t.pct))}</p></div></div>
+<div class="card" style="margin-top:12px"><h2>Score for QFTs</h2><div class="chart">${T.map(t=>`<div><span>${t.total}</span><i style="height:${t.total/300*100*1.7}%"></i><span class="mu">T${t.n}</span></div>`).join('')}</div></div>`}
+function tests(){if(open)return det(T[open-1]);
+return `<h1>Quizzr Full Test (QFT)</h1>
+<div class="test" style="border-color:var(--ac)"><div class="th"><div><b>Quizzr Full Test (QFT) 10 (with Video Solutions)</b><div class="mu sm">Based on Reduced Syllabus (as per NTA)</div></div><button class="btn p" disabled style="opacity:.5">Attempt Test</button></div>
+<div class="meta mu sm"><span>75 Qs</span><span>180 Min</span><span>Total Marks: 300</span><span class="ac">Releasing: 17 Dec (Thu), 09:00 am</span></div></div>
+<input id="sq" type="search" placeholder="Search tests (e.g. QFT 3, Nov)" value="${q}" oninput="q=this.value;$('#list').innerHTML=list()" style="width:100%;padding:11px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);font:inherit;margin-top:16px">
+<h2 style="margin-top:20px">Attempted tests</h2>
+<div id="list">${list()}</div>`}
+function oldList(){return ``.concat(T.slice().reverse().map(t=>`<div class="test done"><div class="th"><div><b>Quizzr Full Test (QFT) ${t.n} (with Video Solutions)</b><div class="mu sm">${t.date}</div></div><div><button class="btn p" onclick="open=${t.n};render()">View Analysis</button> <button class="btn g">View Solution</button></div></div>
+<div class="meta sm"><span>Score: <b>${t.total}/300</b></span><span>Percentile: <b>${t.pct}</b></span><span>P ${t.P} · C ${t.C} · M ${t.M}</span></div></div>`).join(''))}
+function analysis(){const tot=T.length;
+const f=(k,m)=>Math.round(T.reduce((a,t)=>a+t[k],0)/tot);
+const rows=[['Overall',avg('total'),300],['Physics',avg('P'),100],['Chemistry',avg('C'),100],['Mathematics',avg('M'),100]];
+return `<h1>Performance</h1><span class="pill on">All Tests</span><span class="pill">Last 3 Tests</span><span class="pill">Last 5 Tests</span>
+<div class="card tw"><h2>Summary</h2><table><tr><th>Subject</th><th>Average score</th><th>Out of</th><th>Share</th></tr>
+${rows.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td style="min-width:140px"><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div></td></tr>`).join('')}</table></div>
+<div class="card tw" style="margin-top:12px"><h2>Test-wise breakdown</h2><table><tr><th>Test</th><th>Total</th><th>Physics</th><th>Chemistry</th><th>Maths</th><th>Percentile</th></tr>
+${T.map(t=>`<tr><td>QFT ${t.n}<div class="sm mu">${t.date}</div></td><td><b>${t.total}</b> / 300</td><td>${t.P}</td><td>${t.C}</td><td>${t.M}</td><td>${t.pct}</td></tr>`).join('')}</table></div>`}
+function notes(){return `<h1>My Notebooks</h1><p class="mu">Collection of all questions you have bookmarked</p><div class="nb"><span>Matrices Mistake NB</span><span><span style="font-size:22px">1</span><br><span class="sm">Bookmarked Qs</span></span></div>`}
+function render(){nav();$('#main').innerHTML={home,tests,analysis,notes}[view]()}
+$('#tgl').onclick=()=>{const d=document.documentElement,dark=getComputedStyle(d).getPropertyValue('--bg').trim()==='#1b1f2a';d.setAttribute('data-theme',dark?'light':'dark')};
+render();
+</script>
+</body>
+</html>
